@@ -23,9 +23,9 @@
 | Thành viên | Khoảng arXiv ID được giao (`members.json`) | Số lượng ID | Dataset Hugging Face |
 | :--- | :--- | ---: | :--- |
 | **Nguyễn Nhật Tân** | `2407.17839–2407.21794`, `2408.00001–2408.01044` | 5.000 | [NhatTan09/Nhom11-24120437-NguyenNhatTan](https://huggingface.co/datasets/NhatTan09/Nhom11-24120437-NguyenNhatTan) |
-| **Hoàng** | `2411.13799–2411.18798` | 5.000 | *(Đang cập nhật)* |
-| **Kiệt** | `2505.20666–2505.24878`, `2506.00001–2506.00787` | 5.000 | *(Đang cập nhật)* |
-| **Khoa** | `2506.10788–2506.15787` | 5.000 | *(Đang cập nhật)* |
+| **Nguyễn Minh Hoàng** | `2411.13799–2411.18798` | 5.000 | [NMHoang/Nhom11-24120314-NguyenMinhHoang](https://huggingface.co/datasets/NMHoang/Nhom11-24120314-NguyenMinhHoang) |
+| **Lê Tuấn Kiệt** | `2505.20666–2505.24878`, `2506.00001–2506.00787` | 5.000 | [LeeKietBaka/Nhom11-24120080-LeTuanKiet](https://huggingface.co/datasets/LeeKietBaka/Nhom11-24120080-LeTuanKiet) |
+| **Trần Nguyễn Anh Khoa** | `2506.10788–2506.15787` | 5.000 | [KhoaTapCode/Nhom11-24120075-TranNguyenAnhKhoa](https://huggingface.co/datasets/KhoaTapCode/Nhom11-24120075-TranNguyenAnhKhoa) |
 | **Tổng cộng** | **4 phân đoạn arXiv** | **20.000** | **6 bảng Parquet sharded / thành viên** |
 
 ---
@@ -36,3 +36,4 @@ Sử dụng thanh điều hướng bên trái để xem chi tiết từng báo c
 1. **Milestone 1 — Data Crawling:** Quy trình thu thập dữ liệu, kiểm định và thống kê hiệu năng.
 2. **Milestone 2 — Hierarchical Parsing & Standardization:** Tổng quan phân tích cú pháp, Multi-File Gathering, dựng cây phân cấp, chuẩn hóa, khử trùng lặp và benchmark hiệu năng.
 3. **Milestone 3 — Reference Matching Pipeline:** Gán nhãn thủ công, Auto-Labeling & Feature Engineering (24 đặc trưng / 6 nhóm), và Modeling, Evaluation & Error Analysis.
+
