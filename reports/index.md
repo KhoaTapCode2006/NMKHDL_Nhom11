@@ -44,15 +44,15 @@
 
 ---
 
-## Hiệu năng hệ thống đo thực tế (Bộ đo chuẩn 5.000 bài — Máy cá nhân)
+## Hiệu năng hệ thống đo thực tế (Đo trên 5.000 bài - Máy cá nhân)
 
 | Giai đoạn | Quy mô đo thực tế | Tổng thời gian | Tốc độ trung bình | Tài nguyên & Độ tin cậy |
 | :--- | :--- | ---: | ---: | :--- |
-| **M1 — Crawl** *(trước tối ưu)* | 1.297 bài / 2.098 versions | 4.02 giờ | `11.22 s/bài` | `4.22 s/version` (Semantic Scholar chặn luồng arXiv) |
-| **M1 — Crawl** *(sau tối ưu Keep-Alive + tách S2)* | **3.636 bài / 6.012 versions** | **8.80 giờ** | **`8.72 s/bài`** *(~413 bài/giờ)* | Nhanh hơn **28.7%**, S2 đạt `99.88%`, tuân thủ nhịp ≥ 3.0s/request |
-| **M2 — Parse & Dedup** | **5.000 bài / 8.210 versions** | **80.1 phút** (`4.806.5s`) | **`0.961 s/bài`** (`0.585 s/version`) | Peak RAM **`770.31 MB`**, Avg RAM **`213.81 MB`**, `parse_success = 99.92%`, Dedup giảm **`32.26%`** elements |
-| **M3 — Matching** *(5k cá nhân)* | 3.842 bài có BibTeX / 634.965 cặp | **14.3 phút** (`860.7s`) | **`0.172 s/bài`** *(tính trên 5k bài)* | Xuất đủ 6 bảng Parquet sharded (`243 MB`) |
-| **M3 — Matching** *(20k toàn nhóm)* | 15.631 bài có BibTeX / 2.555.971 cặp | **16.9 phút** (`1.011.8s`) | **`0.051 s/bài`** *(tính trên 20k bài)* | Sinh `76.632` dòng `predictions.parquet` |
+| **M1 - Crawl** *(trước tối ưu)* | 1.297 bài / 2.098 versions | 4.02 giờ | `11.22 s/bài` | `4.22 s/version` (Semantic Scholar chặn luồng arXiv) |
+| **M1 - Crawl** *(sau tối ưu Keep-Alive + tách S2)* | **3.636 bài / 6.012 versions** | **8.80 giờ** | **`8.72 s/bài`** *(~413 bài/giờ)* | Nhanh hơn **28.7%**, S2 đạt `99.88%`, tuân thủ nhịp ≥ 3.0s/request |
+| **M2 - Parse & Dedup** | **5.000 bài / 8.210 versions** | **80.1 phút** (`4.806.5s`) | **`0.961 s/bài`** (`0.585 s/version`) | Peak RAM **`770.31 MB`**, Avg RAM **`213.81 MB`**, `parse_success = 99.92%`, Dedup giảm **`32.26%`** elements |
+| **M3 - Matching** *(5k cá nhân)* | 3.842 bài có BibTeX / 634.965 cặp | **14.3 phút** (`860.7s`) | **`0.172 s/bài`** *(tính trên 5k bài)* | Xuất đủ 6 bảng Parquet sharded (`243 MB`) |
+| **M3 - Matching** *(20k toàn nhóm)* | 15.631 bài có BibTeX / 2.555.971 cặp | **16.9 phút** (`1.011.8s`) | **`0.051 s/bài`** *(tính trên 20k bài)* | Sinh `76.632` dòng `predictions.parquet` |
 
 ---
 
