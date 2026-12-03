@@ -3,13 +3,15 @@ version: 1
 project:
   id: b71f1e95-eb6b-4fd3-b9c2-8e86690f4f20
   title: "NMKHDL - Nhóm 11"
+  description: "Báo cáo đồ án Nhập môn Khoa học Dữ liệu (Nhóm 11): Data Crawling, Hierarchical Parsing và Reference Matching trên dữ liệu arXiv."
   toc:
+    - file: reports/index.md
     - title: "Milestone 1 — Data Crawling"
       children:
         - file: reports/final.ipynb
     - title: "Milestone 2 — Hierarchical Parsing & Standardization"
       children:
-        - file: reports/Milestone2_Parsing_Report (2).ipynb
+        - file: reports/Milestone2_Parsing_Report.ipynb
         - file: reports/Hoang_Multi_File_Gathering_Report.ipynb
         - file: reports/Tan_Hierarchy_Construction.ipynb
         - file: reports/Hierarchy_Normalizer_Report.ipynb
