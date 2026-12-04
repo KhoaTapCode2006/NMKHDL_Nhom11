@@ -34,9 +34,12 @@ import pandas as pd
 import psutil
 from dotenv import load_dotenv
 
-import arxiv_crawler
-import crawler_common
-import oai_crawler
+try:
+    from . import arxiv_crawler, crawler_common, oai_crawler
+except ImportError:
+    import arxiv_crawler
+    import crawler_common
+    import oai_crawler
 
 load_dotenv()
 

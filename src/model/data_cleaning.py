@@ -33,7 +33,7 @@ OLD_ARCHIVES = (
     "q-bio|q-fin|quant-ph|solv-int|stat|supr-con"
 )
 ARXIV_OLD_RE = re.compile(
-    rf"(?<![\w-])(?P<id>(?:{OLD_ARCHIVES})(?:\.[A-Z]{{2}})?/(?P<yymm>\d{{4}})\d{{3}})"
+    rf"(?<![\w-])(?P<id>(?:{OLD_ARCHIVES})(?:\.[A-Za-z-]+)?/(?P<yymm>\d{{4}})\d{{3}})"
     r"(?:v\d+)?(?!\d)",
     re.IGNORECASE,
 )

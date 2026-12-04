@@ -94,7 +94,7 @@ class HierarchyBuilder:
     @classmethod
     def strip_comments(cls, text: str) -> str:
         """Remove LaTeX comments (% ...) while keeping escaped \\%."""
-        return re.sub(r"(?<!\\)(?:\\\\)*%.*$", "", text, flags=re.MULTILINE)
+        return re.sub(r"(?<!\\)((?:\\\\)*)%.*$", r"\1", text, flags=re.MULTILINE)
 
     @classmethod
     def normalize_whitespace_only(cls, text: str) -> str:

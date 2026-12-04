@@ -283,7 +283,7 @@ pairs and extracts **24 interpretable features** across **6 groups**:
 
 ### Modeling & Evaluation Summary
 
-- **Models (`src/model/modeling.py`):** Title-similarity baseline, Logistic Regression, Histogram Gradient Boosting, and Random Forest (`scikit-learn` only — no pretrained LLMs or external embeddings).
+- **Models (`src/model/modeling.py`):** Title-similarity baseline, Logistic Regression, Histogram Gradient Boosting, and Random Forest (`scikit-learn` only - no pretrained LLMs or external embeddings).
 - **Post-processing:** Direct arXiv-ID match override + Hungarian one-to-one assignment within each publication (retained only when improving validation MRR@5).
 - **Model selection:** Chosen strictly on the **manual** subset of the `valid` partition to avoid optimistic bias from heuristic `auto` labels.
 - **Evaluation metric:** $\text{MRR@5} = \frac{1}{|Q|}\sum_{i=1}^{|Q|} \frac{1}{\text{rank}_i}$, reported both overall (`mrr@5`, where entries with no arXiv match score `0`) and on matchable entries (`mrr@5_matchable`), broken down by `all`, `manual`, and `auto`.

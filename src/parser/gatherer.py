@@ -18,7 +18,7 @@ class MultiFileGatherer:
     """Discover roots and inline includes without writing pipeline artifacts."""
 
     # Matches LaTeX comments (% not preceded by an odd number of backslashes)
-    COMMENT_PATTERN = re.compile(r"(?<!\\)(?:\\\\)*%.*$", re.MULTILINE)
+    COMMENT_PATTERN = re.compile(r"(?<!\\)((?:\\\\)*)%.*$", re.MULTILINE)
 
     # Matches \include{...}, \input{...}, and unbraced \input filename (TeX primitive syntax)
     # Group 1 & 2: \include{target}
@@ -69,7 +69,7 @@ class MultiFileGatherer:
     @classmethod
     def strip_comments(cls, text: str) -> str:
         """Strip LaTeX comments from text while preserving escaped %."""
-        return cls.COMMENT_PATTERN.sub("", text)
+        return cls.COMMENT_PATTERN.sub(r"\1", text)
 
     @classmethod
     def parse_includeonly(cls, preamble_text: str) -> Optional[Set[str]]:

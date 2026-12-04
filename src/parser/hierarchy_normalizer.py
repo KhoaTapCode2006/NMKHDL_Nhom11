@@ -176,7 +176,7 @@ class HierarchyNormalizer:
     @classmethod
     def clean_latex(cls, text: str) -> str:
         """Remove formatting-only commands and normalize whitespace."""
-        text = re.sub(r"(?<!\\)(?:\\\\)*%.*$", "", text, flags=re.MULTILINE)
+        text = re.sub(r"(?<!\\)((?:\\\\)*)%.*$", r"\1", text, flags=re.MULTILINE)
         for command in cls.CLEANUP_COMMANDS:
             text = re.sub(command, "", text)
         text = re.sub(

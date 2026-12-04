@@ -6,10 +6,10 @@ project:
   description: "Báo cáo đồ án Nhập môn Khoa học Dữ liệu (Nhóm 11): Data Crawling, Hierarchical Parsing và Reference Matching trên dữ liệu arXiv."
   toc:
     - file: reports/index.md
-    - title: "Milestone 1 — Data Crawling"
+    - title: "Milestone 1 - Data Crawling"
       children:
         - file: reports/milestone1/01_data_crawling.ipynb
-    - title: "Milestone 2 — Hierarchical Parsing & Standardization"
+    - title: "Milestone 2 - Hierarchical Parsing & Standardization"
       children:
         - file: reports/milestone2/01_parsing_overview.ipynb
         - file: reports/milestone2/02_multi_file_gathering.ipynb
@@ -17,8 +17,9 @@ project:
         - file: reports/milestone2/04_hierarchy_normalizer.ipynb
         - file: reports/milestone2/05_deduplication.ipynb
         - file: reports/milestone2/06_benchmark_and_statistics.ipynb
-    - title: "Milestone 3 — Reference Matching Pipeline"
+    - title: "Milestone 3 - Reference Matching Pipeline"
       children:
+        - file: reports/milestone3/00_data_cleaning_pipeline.ipynb
         - file: reports/milestone3/01_manual_labeling.ipynb
         - file: reports/milestone3/02_feature_engineering_auto_labeling.ipynb
         - file: reports/milestone3/03_modeling_and_evaluation.ipynb

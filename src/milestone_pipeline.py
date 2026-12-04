@@ -54,7 +54,7 @@ TABLE_SCHEMAS: Dict[str, pa.Schema] = {
         [
             ("element_id", pa.string(), False),
             ("arxiv_id", pa.string(), False),
-            ("kind", pa.string(), False),
+            ("kind", pa.dictionary(pa.int32(), pa.string()), False),
             ("content", pa.string()),
         ]
     ),
@@ -70,7 +70,7 @@ TABLE_SCHEMAS: Dict[str, pa.Schema] = {
         [
             ("arxiv_id", pa.string(), False),
             ("citation_key", pa.string(), False),
-            ("entry_type", pa.string(), False),
+            ("entry_type", pa.dictionary(pa.int32(), pa.string()), False),
             ("title", pa.string()),
             ("authors", pa.list_(pa.string()), False),
             ("year", pa.int64()),
@@ -82,7 +82,7 @@ TABLE_SCHEMAS: Dict[str, pa.Schema] = {
     "predictions": pa.schema(
         [
             ("arxiv_id", pa.string(), False),
-            ("partition", pa.string(), False),
+            ("partition", pa.dictionary(pa.int32(), pa.string()), False),
             ("citation_key", pa.string(), False),
             ("groundtruth_arxiv_id", pa.string()),
             ("cand_1", pa.string()),
@@ -436,8 +436,17 @@ def export_predictions(
     rows: List[Dict[str, Any]] = []
     for row in raw_rows:
         for column in required:
-            if row[column] is not None:
-                row[column] = str(row[column])
+            val = row[column]
+            if val is None or pd.isna(val):
+                row[column] = None
+            else:
+                text = str(val).strip()
+                if column in {"groundtruth_arxiv_id", "cand_1", "cand_2", "cand_3", "cand_4", "cand_5"} and (
+                    not text or text.lower() in {"nan", "none", "<na>"}
+                ):
+                    row[column] = None
+                else:
+                    row[column] = text
         row["arxiv_id"] = _canonical_pub_id(row["arxiv_id"])
         if allowed_ids is not None and row["arxiv_id"] not in allowed_ids:
             continue
